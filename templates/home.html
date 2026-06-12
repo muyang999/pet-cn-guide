@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>{{ title }}</title><meta name="description" content="{{ description }}"><link rel="stylesheet" href="/css/style.css"></head>
+<body><header><div class="container"><a href="/" class="logo">🐶 {{ site.name }}</a><nav>{% for slug, cat in categories.items() %}<a href="/category/{{ slug }}/">{{ cat.icon }} {{ cat.name }}</a>{% endfor %}</nav></div></header>
+<section class="hero"><div class="container"><h1>宠物用品客观评测</h1><p>找狗粮、狗窝、玩具、零食？看真实评测，少花冤枉钱。</p></div></section>
+<main><div class="container">
+{% if featured %}<section class="articles"><h2>⭐ 精选推荐</h2><div class="card-grid">{% for a in featured %}<div class="card"><div class="card-body"><span class="category-tag">{{ a.category_icon }} {{ a.category_name }}</span><h3><a href="/{{ a.slug }}/">{{ a.title }}</a></h3><p>{{ a.description }}</p></div></div>{% endfor %}</div></section>{% endif %}
+<section class="articles"><h2>📝 最新评测</h2><div class="card-grid">{% for a in articles[:12] %}<div class="card"><div class="card-body"><span class="category-tag">{{ a.category_icon }} {{ a.category_name }}</span><h3><a href="/{{ a.slug }}/">{{ a.title }}</a></h3><p>{{ a.description }}</p></div></div>{% endfor %}</div></section>
+</div></main>
+<footer><div class="container"><p>© {{ site.year }} {{ site.name }}</p><p><a href="/about/">关于我们</a></p></div></footer>
+</body></html>

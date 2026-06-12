@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>{{ title }}</title><meta name="description" content="{{ description }}"><link rel="stylesheet" href="/css/style.css"></head>
+<body><header><div class="container"><a href="/" class="logo">🐶 {{ site.name }}</a><nav>{% for slug, cat in categories.items() %}<a href="/category/{{ slug }}/">{{ cat.icon }} {{ cat.name }}</a>{% endfor %}</nav></div></header>
+<main><article class="article"><div class="container">
+<h1>{{ article.title }}</h1><div class="article-meta"><span>{{ article.category_icon }} <a href="/category/{{ article.category }}/">{{ article.category_name }}</a></span> · <span>{{ article.date }}</span></div>
+<div class="article-content">{{ content | safe }}</div>
+{% if related %}<section style="margin-top:60px"><h2>相关推荐</h2><div class="card-grid">{% for a in related %}<div class="card"><div class="card-body"><span class="category-tag">{{ a.category_icon }} {{ a.category_name }}</span><h3><a href="/{{ a.slug }}/">{{ a.title }}</a></h3><p>{{ a.description }}</p></div></div>{% endfor %}</div></section>{% endif %}
+</div></article></main>
+<footer><div class="container"><p>© {{ site.year }} {{ site.name }}</p></div></footer>
+</body></html>

@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>{{ title }}</title><meta name="description" content="{{ description }}"><link rel="stylesheet" href="/css/style.css"></head>
+<body><header><div class="container"><a href="/" class="logo">🐶 {{ site.name }}</a><nav>{% for slug, c in categories.items() %}<a href="/category/{{ slug }}/">{{ c.icon }} {{ c.name }}</a>{% endfor %}</nav></div></header>
+<main><div class="container"><section class="articles"><h1>{{ cat.icon }} {{ cat.name }}</h1><p>{{ cat.name }}评测与推荐</p><div class="card-grid">{% for a in articles %}<div class="card"><div class="card-body"><span class="category-tag">{{ a.category_icon }} {{ a.category_name }}</span><h3><a href="/{{ a.slug }}/">{{ a.title }}</a></h3><p>{{ a.description }}</p></div></div>{% endfor %}</div></section></div></main>
+<footer><div class="container"><p>© {{ site.year }} {{ site.name }}</p></div></footer>
+</body></html>

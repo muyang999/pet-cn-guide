@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+  <div class="container">
+    <a href="/" class="logo">🐶 宠物用品指南</a>
+    <nav>
+      <a href="/category/gouliang/">狗粮</a>
+      <a href="/category/gouwo/">狗窝</a>
+      <a href="/category/wanju/">玩具</a>
+      <a href="/category/lingshi/">零食</a>
+      <a href="/category/xiangquan/">牵引绳</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="container">
+    {{ content | safe }}
+  </div>
+</main>
+<footer>
+  <div class="container">
+    <p>© {{ site.year }} 宠物用品指南 - 客观评测，帮你选对宠物用品</p>
+    <p><a href="/about/">关于我们</a></p>
+  </div>
+</footer>
+</body>
+</html>
